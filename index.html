@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>翁法罗斯英语学习室 | Motion Portfolio</title>
+<link rel="stylesheet" href="style.css">
+<header><a href="#" class="brand"><i>✦</i> AMPHOREUS <span> / ENGLISH LAB</span></a><nav><a href="#films">系列成片</a><a href="#lab">交互动效</a></nav></header>
+<main>
+<section id="lab">
+<div class="intro"><small>CREATIVE CODING　 /　 交互动效作品集</small>
+<h1>翁法罗斯<br>英语学习室<span>✦</span></h1>
+<p>把游戏原声做成英语听力挑战。<br>从一句台词到一组动效，试试亲手改变画面。</p>
+<a class="cta" href="#films">观看 5 部成片　↓</a></div>
+<div class="desk">
+<div class="row"><small>MOTION LAB　/　40</small><select aria-label="选择动效"></select></div>
+<div class="stage"><video id="demo" playsinline loop muted autoplay disablepictureinpicture></video></div>
+<div class="row"><button id="pause">暂停</button><input type="range" aria-label="动效进度" min="0"><output></output></div>
+<div class="row"><div id="colors" aria-label="预览配色"></div><button disabled title="仅供预览，不提供源素材下载">导出 MOV · 仅演示</button></div>
+<small class="hint">切换配色仅影响预览，原始素材不开放下载。</small></div></section>
+<section id="films"><small>01　 /　 FILMS</small><h2>系列成片</h2><div class="films"></div></section>
+<section><small>02　 /　 MOTION STUDIES</small><h2>动效选段</h2><div class="cuts"></div></section>
+</main><footer>翁法罗斯英语学习室　 /　 独立设计与制作<a href="#">返回顶部 ↑</a></footer>
+<dialog><div class="row"><strong></strong><button id="close">关闭 ×</button></div><video controls playsinline preload="none"></video></dialog>
+<script src="app.js"></script></html>
