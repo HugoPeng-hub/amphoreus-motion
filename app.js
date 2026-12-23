@@ -1,8 +1,35 @@
-const $=q=>document.querySelector(q),demo=$('#demo'),sel=$('select'),range=$('input'),pause=$('#pause')
+const $=q=>document.querySelector(q),demo=$('#demo'),range=$('input'),pause=$('#pause')
 const names=["雨伞 · 撑开落雨","挂锁 · 落锁","备份 · 双页展开","护盾 · 星轨入场","雨伞 · 无底","挂锁 · 无底","备份 · 无底","护盾 · 无底","星盘 · 旋转","底部声波 · 循环","声波与星盘 · 原片下沿","列车 · 驶过","复听 · 划线与中译","词义 · 双行注释","原声 · 第二句重音","原声 · 词块揭示","听辨 · 倒数揭晓","听辨 · 选项亮起","辨析 · 场景切换","思考 · 星标进度","转场 · 双向交错","转场 · 逐行扫描","品牌 · 完整片头","片头 · 星轨","片头 · 跳字","片尾 · 列车与星标","栏目 · 期号","原句 · 词义分解","辨析 · 完整双句","口语 · 题目与示范","例句 · 出行","例句 · 防盗","例句 · 备份","原声 · 第一句","人物 · 半圆镜框","转场 · 字幕擦入","金雨 · 循环","办公室","家","星芒 · 呼吸"]
-names.forEach((n,i)=>sel.add(new Option(String(i+1).padStart(2,'0')+'　'+n,i)))
-function load(){demo.src='preview/m'+sel.value+'.mp4';demo.play().catch(()=>pause.textContent='播放')}
-sel.onchange=load;sel.value='0';load()
+const groups={
+ '品牌':[22,23,24,25,26,34],
+ '听辨':[16,17,14,15,33,19,12],
+ '讲解':[18,27,28,29,30,31,32,13],
+ '图形':[0,1,2,3,4,5,6,7,37,38],
+ '转场与装饰':[20,21,35,8,9,10,11,36,39]
+}
+const order=[0,22,16,18,8,29,1,24,17,20,2,37]
+const all=[...new Set([...order,...Object.values(groups).flat()])]
+const num=i=>String(i+1).padStart(2,'0')
+function choose(i){
+ $('#current').textContent=names[i];$('#number').textContent=num(i)+' / 40'
+ for(const tile of $('#tiles').children)tile.setAttribute('aria-pressed',Number(tile.dataset.id)===i)
+ demo.poster='preview/t'+i+'.jpg';demo.src='preview/m'+i+'.mp4'
+ demo.play().catch(()=>{if(demo.paused)pause.textContent='播放'})
+}
+for(const [name,ids] of Object.entries({'全部':all,...groups})){
+ const f=document.createElement('button');f.textContent=name+' '+ids.length
+ f.onclick=()=>{
+  for(const el of $('#filters').children)el.setAttribute('aria-pressed',el===f)
+  $('#tiles').replaceChildren(...ids.map(i=>{
+   const t=document.createElement('button');t.dataset.id=i
+   t.innerHTML='<img alt="" src="preview/t'+i+'.jpg"><span>'+num(i)+'</span>'+names[i]
+   t.onclick=()=>choose(i);return t
+  }))
+  $('#tiles').scrollTop=0;choose(ids[0])
+ }
+ $('#filters').append(f)
+}
+$('#filters button').click()
 pause.onclick=()=>demo.paused?demo.play():demo.pause()
 demo.onplay=()=>pause.textContent='暂停'
 demo.onpause=()=>pause.textContent='播放'
